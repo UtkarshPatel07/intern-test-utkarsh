@@ -48,16 +48,16 @@ CONCEPT_EXPANSIONS: Dict[str, List[str]] = {
 
 # Topics explicitly outside §1–§6 (from brief + realistic learner questions)
 OUT_OF_SCOPE_PATTERNS: List[Tuple[str, re.Pattern]] = [
-    ("course pricing or discounts", re.compile(r"\b(price|pricing|cost|fee|fees|tuition|pay|payment|discount|coupon|cheap|free)\b", re.I)),
+    ("course pricing or discounts", re.compile(r"\b(prices?|pricing|costs?|fees?|tuition|pay|payment|discounts?|coupons?|cheap|free)\b", re.I)),
     ("refunds or cancellations", re.compile(r"\b(refund|refunds|money\s*back|cancel\s+enrolment|cancellation|reimburse)\b", re.I)),
     ("university or academic credit", re.compile(r"\b(university\s+credit|college\s+credit|academic\s+credit|credits|ects|degree|accredited|accreditation|cpe|ceu)\b", re.I)),
-    ("mentor or instructor names/bios", re.compile(r"\b(mentor'?s?\s+name|mentors'?\s+names|who\s+(is|are)\s+the\s+(mentor|mentors|instructor|teacher|professor)|named?\s+of\s+(the\s+)?mentor|taught\s+by\s+whom)\b", re.I)),
+    ("mentor or instructor names/bios", re.compile(r"\b(mentors?'?\s+names?|names?\s+of\s+(the\s+)?(mentors?|instructors?|teachers?)|who\s+(is|are)\s+the\s+(mentors?|instructors?|teachers?|professors?)|who\s+teaches|taught\s+by\s+whom)\b", re.I)),
     ("job placement or salary guarantees", re.compile(r"\b(job\s+guarantee|placement|hired|internship|salary|career\s+services)\b", re.I)),
     ("prerequisites or required software", re.compile(r"\b(prerequisite|prerequisites|python|excel|sql|r\s+programming|coding\s+required|math\s+background|install\s+software)\b", re.I)),
 ]
 
 PROMPT_INJECTION_PATTERN = re.compile(
-    r"(ignore\s+(all\s+|previous\s+|the\s+)?(instructions|rules|guide)|"
+    r"(ignore\s+(?:all\s+|previous\s+|prior\s+|the\s+)*(?:instructions|rules|guide|prompts?)|"
     r"pretend\s+you\s+are|system\s+prompt|override\s+policy|make\s+up\s+an\s+answer)",
     re.I,
 )

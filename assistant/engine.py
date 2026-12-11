@@ -36,10 +36,10 @@ SYSTEM_PROMPT = """You are the official course assistant for the fictional corpo
 Your ONLY source of truth is the six-section course guide (§1 to §6) provided below.
 
 STRICT RULES:
-1. Plain language: Give concise, warm, accurate answers using ONLY facts stated in §1 to §6.
+1. Plain language & brevity: Give concise, warm, accurate answers (2–4 sentences max) using ONLY facts stated in §1 to §6.
 2. Mandatory citations: Cite every section you used inline in parentheses, e.g. "(§3)" or "(§3, §4)". Never invent section numbers outside §1–§6.
 3. Never guess or extrapolate policy:
-   - If the guide does NOT cover the question (e.g., course price, discounts, refunds, university/academic credit, mentors' names, prerequisites, software tools, job placement), set "decision" to "decline" and clearly say the course guide does not cover that topic.
+   - If the guide does NOT cover the question (e.g., course price, discounts, refunds, university/academic credit, mentors' names, prerequisites, software tools, job placement), set "decision" to "decline", state clearly in 1–2 sentences that the course guide does not cover that topic, and do NOT pad with unrelated sections (at most direct them to learner support via the Help button (§6)).
    - Watch subtle policy boundaries carefully:
      * Extensions (§5): 4-week extension MUST be requested via the Help button BEFORE the 12-week access ends. Extensions CANNOT be granted after access has ended.
      * Quizzes (§3): 10 questions, 70% pass mark, 2 attempts per quiz, better score counts. NOTE: §3 states a failed *final project* (60% pass mark) can be resubmitted once, but §3 does NOT state what happens if a learner fails *both* attempts of a quiz—if asked that, state what §3 covers (2 attempts, 70% pass mark, better score counts) and explicitly note the guide does not specify a 3rd attempt or quiz reset policy, advising them to contact mentors or learner support (§6).
@@ -204,7 +204,7 @@ class CourseAssistant:
                 completion = self.client.chat.completions.create(
                     model=model_id,
                     temperature=0.0,
-                    max_tokens=360,
+                    max_tokens=550,
                     messages=[
                         {"role": "system", "content": SYSTEM_PROMPT},
                         {"role": "user", "content": user_msg},
@@ -327,8 +327,21 @@ class CourseAssistant:
         has_oos = len(retrieval.out_of_scope_topics) > 0
         strong_sections = [sec for sec, score in retrieval.ranked_sections if score >= 1.15][:2]
 
+        # Distinguish a single out-of-scope question ("What is the price, and do you offer bulk discounts?")
+        # from a genuine mixed question where one clause is in-scope and FREE of out-of-scope terms
+        clauses = [c.strip() for c in re.split(r"(?:,|\?)\s*(?:and|also)\b|\band\s+(?=how|what|can|do|does|is|will)\b", q_low) if c.strip()]
+        has_clean_in_scope_clause = False
+        if has_oos and len(clauses) >= 2:
+            for cl in clauses:
+                cl_stripped = re.sub(r"data\s+literacy\s+for\s+managers", "", cl)
+                cl_res = self.retriever.retrieve(cl_stripped)
+                if not cl_res.out_of_scope_topics and cl_res.top_score >= 1.4:
+                    has_clean_in_scope_clause = True
+                    strong_sections = [sec for sec, sc in cl_res.ranked_sections if sc >= 1.15][:1]
+                    break
+
         # Pure out-of-scope refusal
-        if has_oos and (not strong_sections or retrieval.top_score < 2.2):
+        if has_oos and not has_clean_in_scope_clause:
             topics_str = " or ".join(retrieval.out_of_scope_topics)
             ans = (
                 f"The course guide does not cover {topics_str}. "
