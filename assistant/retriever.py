@@ -17,8 +17,15 @@ STOPWORDS = {
     "or", "the", "to", "what", "when", "where", "which", "who", "will", "with",
 }
 
-# Maps everyday learner phrasing to vocabulary used in §1–§6
+# Maps everyday learner phrasing (including US vs UK English spellings) to §1–§6 terms
 CONCEPT_EXPANSIONS: Dict[str, List[str]] = {
+    "enrollment": ["enrolment", "access", "weeks", "date"],
+    "enroll": ["enrolment", "access", "weeks"],
+    "enrolled": ["enrolment", "access", "weeks"],
+    "program": ["course", "self", "paced", "certificate"],
+    "programme": ["course", "self", "paced", "certificate"],
+    "graded": ["marked", "mentor", "pass", "mark", "project"],
+    "grading": ["marked", "mentor", "pass", "mark", "better"],
     "deadline": ["access", "weeks", "extension", "enrolment", "ends"],
     "expire": ["expire", "access", "ends", "certificate"],
     "expires": ["expire", "access", "ends", "certificate"],

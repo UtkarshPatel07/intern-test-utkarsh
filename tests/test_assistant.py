@@ -66,3 +66,14 @@ def test_fastapi_endpoints_contract():
     assert coach_res.status_code == 200
     assert coach_res.json()["severity"] == "urgent"
 
+
+def test_us_and_uk_spelling_retrieve_section_5():
+    assistant = CourseAssistant(force_offline=True)
+    us_res = assistant.ask("How many weeks of access does enrollment give and can I extend it?")
+    uk_res = assistant.ask("How many weeks of access does enrolment give and can I extend it?")
+    assert us_res.decision == "answer"
+    assert "§5" in us_res.citations
+    assert uk_res.decision == "answer"
+    assert "§5" in uk_res.citations
+
+
