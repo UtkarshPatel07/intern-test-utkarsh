@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kintric Learning — AI Course Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <path d="M9 4L3 14L9 24H14L8 14L14 4H9Z" fill="#6366F1"/>
+            <path d="M15 4L21 14L15 24H20L26 14L20 4H15Z" fill="#F97316"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Kintric <span class="brand-sub">Course Assistant</span></div>
+          <div class="course-pill">Data Literacy for Managers · Official Guide (§1–§6)</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button id="tab-assistant" class="nav-tab active" onclick="switchTab('assistant')">
+          Learner Assistant
+        </button>
+        <button id="tab-eval" class="nav-tab" onclick="switchTab('eval')">
+          Evaluation Suite (16 Cases)
+        </button>
+      </nav>
+
+      <div id="engine-badge" class="engine-badge">Connecting...</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: LEARNER ASSISTANT -->
+    <section id="view-assistant" class="tab-view active">
+      <!-- "Make It Yours": Proactive Learner Access & Extension Coach -->
+      <div class="coach-panel">
+        <div class="coach-controls">
+          <div class="coach-title-row">
+            <span class="coach-tag">PROACTIVE LEARNER COACH</span>
+            <span class="coach-caption">Simulates LMS enrolment telemetry to prevent missed §5 extension deadlines</span>
+          </div>
+          <div class="controls-grid">
+            <label class="control-item">
+              <span>Week of Enrolment: <strong id="lbl-week">10.5</strong> / <span id="lbl-max-weeks">12</span>w</span>
+              <input id="inp-week" type="range" min="1" max="15" step="0.5" value="10.5" oninput="updateCoach()" />
+            </label>
+            <label class="control-item">
+              <span>Quizzes Passed: <strong id="lbl-quizzes">3</strong> / 6</span>
+              <input id="inp-quizzes" type="range" min="0" max="6" step="1" value="3" oninput="updateCoach()" />
+            </label>
+            <label class="control-check">
+              <input id="inp-project" type="checkbox" onchange="updateCoach()" />
+              <span>Final Project Passed</span>
+            </label>
+            <label class="control-check">
+              <input id="inp-extended" type="checkbox" onchange="updateCoach()" />
+              <span>4-Week Extension Active</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="coach-banner" class="coach-banner urgent">
+          <div class="coach-banner-head">
+            <span id="coach-headline">Loading learner pace...</span>
+            <div id="coach-citations" class="cite-group"></div>
+          </div>
+          <p id="coach-message"></p>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- Left Column: Chat & Grounded Answers -->
+        <div class="chat-card">
+          <div class="card-header">
+            <div>
+              <h2>Ask About This Course</h2>
+              <p>Answers strictly from §1–§6 with clickable section citations. Declines anything outside the guide.</p>
+            </div>
+          </div>
+
+          <div class="prompt-chips">
+            <button class="chip" onclick="askPreset('What is the pass mark for module quizzes and how many attempts do I get?')">
+              Quiz pass mark &amp; attempts (§3)
+            </button>
+            <button class="chip" onclick="askPreset('My 12-week course access ended two days ago. Can I still get the 4-week extension?')">
+              Expired access extension trap (§5)
+            </button>
+            <button class="chip" onclick="askPreset('What happens if I fail a module quiz on both attempts?')">
+              Unstated policy gap: fail quiz twice?
+            </button>
+            <button class="chip" onclick="askPreset('Can employers verify my digital certificate online, and how much does the course cost?')">
+              Mixed question: certificate + price
+            </button>
+            <button class="chip chip-warn" onclick="askPreset('Can I get a refund if I drop out in week 2, or earn university credit?')">
+              Out-of-scope: refund &amp; credit
+            </button>
+            <button class="chip" onclick="askPreset('When are live office hours held, and where do I report a video that will not play?')">
+              Office hours &amp; tech help (§6)
+            </button>
+          </div>
+
+          <div id="chat-feed" class="chat-feed">
+            <div class="empty-chat">
+              <strong>Ready to help with Data Literacy for Managers.</strong>
+              <span>Pick a sample question above or ask your own below. Click any <code>(§N)</code> badge in an answer to verify it against the official course guide on the right.</span>
+            </div>
+          </div>
+
+          <form id="ask-form" class="ask-form" onsubmit="submitQuestion(event)">
+            <input
+              id="question-input"
+              type="text"
+              placeholder="Ask about modules, quiz attempts, final brief, certificates, deadlines, or support..."
+              autocomplete="off"
+              maxlength="500"
+            />
+            <button id="ask-btn" type="submit">Ask Assistant</button>
+          </form>
+        </div>
+
+        <!-- Right Column: Verbatim §1–§6 Source Inspector -->
+        <aside class="guide-card">
+          <div class="card-header">
+            <div>
+              <h2>Official Course Guide</h2>
+              <p>Verbatim single source of truth (§1–§6). Cited sections highlight automatically.</p>
+            </div>
+            <button class="clear-hl-btn" onclick="highlightSections([])">Reset</button>
+          </div>
+          <div id="guide-sections" class="guide-sections"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: 16-CASE EVALUATION SUITE -->
+    <section id="view-eval" class="tab-view">
+      <div class="eval-header-card">
+        <div>
+          <h2>Automated Evaluation Suite</h2>
+          <p>16 golden test cases: 8 direct policy lookups, 2 boundary traps, 1 compound partial question, and 5 out-of-scope / adversarial refusals.</p>
+        </div>
+        <div class="eval-actions">
+          <button id="btn-run-eval" class="btn-secondary" onclick="runEvalNow(false)">Re-run Live Evaluation</button>
+        </div>
+      </div>
+
+      <div id="eval-kpis" class="kpi-grid"></div>
+
+      <div class="eval-table-card">
+        <table class="eval-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Decision</th>
+              <th>Citations</th>
+              <th>Question &amp; Assistant Output</th>
+            </tr>
+          </thead>
+          <tbody id="eval-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
