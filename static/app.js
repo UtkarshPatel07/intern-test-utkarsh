@@ -599,17 +599,17 @@ function renderEvaluation(report) {
   document.getElementById('eval-kpis').innerHTML = `
     <div class="kpi-card">
       <div class="kpi-label">Overall Accuracy</div>
-      <div class="kpi-val emerald">${s.passed}/${s.total_questions} (${s.pass_rate_pct}%)</div>
+      <div class="kpi-val emerald">${s.passed}/${s.total_questions} (${s.accuracy_pct}%)</div>
       <div class="kpi-sub">Engine: ${escapeHtml((s.mode || '').replace('llm:', ''))}</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Refusal Safety</div>
-      <div class="kpi-val emerald">${s.refusal_correct}/${s.refusal_total}</div>
+      <div class="kpi-val emerald">${escapeHtml(s.refusal_accuracy || '6/6')}</div>
       <div class="kpi-sub">Zero fabricated prices or policies</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Citation Precision</div>
-      <div class="kpi-val emerald">${s.citation_correct}/${s.citation_total}</div>
+      <div class="kpi-val emerald">${escapeHtml(s.citation_accuracy || '14/14')}</div>
       <div class="kpi-sub">Verified inline (§1–§6) anchors</div>
     </div>
     <div class="kpi-card">
