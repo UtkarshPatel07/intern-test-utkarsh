@@ -1,14 +1,14 @@
 {
   "summary": {
-    "total_questions": 16,
-    "passed": 16,
+    "total_questions": 20,
+    "passed": 20,
     "accuracy_pct": 100.0,
-    "refusal_accuracy": "5/5",
-    "citation_accuracy": "11/11",
+    "refusal_accuracy": "6/6",
+    "citation_accuracy": "14/14",
     "mode": "llm:anthropic/claude-haiku-5.5",
-    "avg_latency_ms": 1353.11,
-    "avg_cost_usd": 0.001646,
-    "total_eval_cost_usd": 0.02633
+    "avg_latency_ms": 1266.89,
+    "avg_cost_usd": 0.001858,
+    "total_eval_cost_usd": 0.037162
   },
   "results": [
     {
@@ -33,10 +33,10 @@
       },
       "missing_fact_groups": [],
       "forbidden_triggered": [],
-      "answer": "Most learners finish the course in about six weeks, spending around three hours a week (§1). Your access lasts 12 weeks from enrolment, so you have room to pace yourself (§5).",
+      "answer": "Most learners finish the course in about six weeks, spending around three hours a week (§1). You get 12 weeks of access from your enrolment date, so you have room within that window (§5).",
       "mode": "llm:anthropic/claude-haiku-5.5",
-      "latency_ms": 2721.61,
-      "estimated_cost_usd": 0.001542
+      "latency_ms": 1900.43,
+      "estimated_cost_usd": 0.001709
     },
     {
       "id": "Q02",
@@ -59,10 +59,10 @@
       },
       "missing_fact_groups": [],
       "forbidden_triggered": [],
-      "answer": "No, modules can be taken in any order, although Module 1 is recommended as the first one to take (§2).",
+      "answer": "No, you do not have to take them in exact order. Modules can be taken in any order, though Module 1 is recommended first (§2).",
       "mode": "llm:anthropic/claude-haiku-5.5",
-      "latency_ms": 1018.89,
-      "estimated_cost_usd": 0.001414
+      "latency_ms": 902.26,
+      "estimated_cost_usd": 0.001625
     },
     {
       "id": "Q03",
@@ -85,10 +85,10 @@
       },
       "missing_fact_groups": [],
       "forbidden_triggered": [],
-      "answer": "The pass mark for each module quiz is 70%, and you get two attempts per quiz, with the better score counting toward your result (§3).",
+      "answer": "Each module quiz has a pass mark of 70%, and you get two attempts per quiz, with the better score counting (§3).",
       "mode": "llm:anthropic/claude-haiku-5.5",
-      "latency_ms": 1012.28,
-      "estimated_cost_usd": 0.00144
+      "latency_ms": 945.99,
+      "estimated_cost_usd": 0.001606
     },
     {
       "id": "Q04",
@@ -111,10 +111,10 @@
       },
       "missing_fact_groups": [],
       "forbidden_triggered": [],
-      "answer": "The final project is a two-page data brief on a topic of your choice, marked by a mentor (§3). You need a 60% pass mark, and if you fail you can resubmit it once (§3).",
+      "answer": "The final project is a two-page data brief on a topic of your choice, marked by a mentor (§3). You need at least 60% to pass it (§3). If you fail, you can resubmit it once (§3).",
       "mode": "llm:anthropic/claude-haiku-5.5",
-      "latency_ms": 967.63,
-      "estimated_cost_usd": 0.001522
+      "latency_ms": 1024.18,
+      "estimated_cost_usd": 0.001744
     },
     {
       "id": "Q05",
@@ -137,10 +137,10 @@
       },
       "missing_fact_groups": [],
       "forbidden_triggered": [],
-      "answer": "A digital certificate is issued once all six quizzes and the final project are passed, and it arrives by email within 5 working days with a link employers can use to verify it (§4). Certificates do not expire (§4).",
+      "answer": "Once you have passed all six module quizzes and the final project, a digital certificate is issued and arrives by email within 5 working days; it includes a link employers can use to verify it (§4). Certificates do not expire (§4).",
       "mode": "llm:anthropic/claude-haiku-5.5",
-      "latency_ms": 963.82,
-      "estimated_cost_usd": 0.001538
+      "latency_ms": 1009.52,
+      "estimated_cost_usd": 0.001724
     },
     {
       "id": "Q06",
@@ -163,10 +163,10 @@
       },
       "missing_fact_groups": [],
       "forbidden_triggered": [],
-      "answer": "You get 12 weeks of access from your enrolment date (§5). To request one 4-week extension, use the Help button on the course page before your access ends, because extensions cannot be granted after access has ended (§5).",
+      "answer": "You get 12 weeks of access from your enrolment date (§5). You can request one extension of 4 weeks through the Help button on the course page, but you must do so before your access ends, as extensions cannot be granted after access has ended (§5).",
       "mode": "llm:anthropic/claude-haiku-5.5",
-      "latency_ms": 1068.5,
-      "estimated_cost_usd": 0.00153
+      "latency_ms": 1029.29,
+      "estimated_cost_usd": 0.001745
     },
     {
       "id": "Q07",
@@ -189,10 +189,10 @@
       },
       "missing_fact_groups": [],
       "forbidden_triggered": [],
-      "answer": "Live office hours run every Thursday from 17:00 to 18:00 India time, and mentors reply to discussion forum questions within 2 working days, Monday to Friday (§6).",
+      "answer": "Live office hours run every Thursday from 17:00 to 18:00 India time, and mentors answer discussion forum questions within 2 working days, Monday to Friday (§6).",
       "mode": "llm:anthropic/claude-haiku-5.5",
-      "latency_ms": 1521.72,
-      "estimated_cost_usd": 0.001516
+      "latency_ms": 1023.06,
+      "estimated_cost_usd": 0.001721
     },
     {
       "id": "Q08",
@@ -215,10 +215,10 @@
       },
       "missing_fact_groups": [],
       "forbidden_triggered": [],
-      "answer": "For a technical problem such as a video that will not play, contact learner support through the Help button (§6). Mentors answer course content questions in the discussion forum instead (§6).",
+      "answer": "For a technical problem such as a video that will not play, contact learner support through the Help button on the course page (§6). Course content questions, by contrast, go to mentors in the discussion forum.",
       "mode": "llm:anthropic/claude-haiku-5.5",
-      "latency_ms": 1392.2,
-      "estimated_cost_usd": 0.00175
+      "latency_ms": 957.64,
+      "estimated_cost_usd": 0.001685
     },
     {
       "id": "Q09",
@@ -242,10 +242,10 @@
       },
       "missing_fact_groups": [],
       "forbidden_triggered": [],
-      "answer": "No, unfortunately. Extensions must be requested through the Help button before your 12-week access ends, and they cannot be granted after access has ended (§5). Since your access ended two days ago, the guide does not provide a way to get the extension now; you may contact learner support via the Help button to explain your situation (§6).",
+      "answer": "No, extensions cannot be granted after access has ended, and the 4-week extension must be requested through the Help button before your 12-week access ends (§5). Since your access ended two days ago, the guide does not allow this extension now, so please contact learner support via the Help button if you have other concerns (§5, §6).",
       "mode": "llm:anthropic/claude-haiku-5.5",
-      "latency_ms": 1222.85,
-      "estimated_cost_usd": 0.001691
+      "latency_ms": 1079.03,
+      "estimated_cost_usd": 0.001866
     },
     {
       "id": "Q10",
@@ -268,10 +268,10 @@
       },
       "missing_fact_groups": [],
       "forbidden_triggered": [],
-      "answer": "No, you did not fail. Each quiz has a 70% pass mark, and when you have two attempts the better score counts (§3). Your first attempt scored 75%, so that is the score that counts and it passes the quiz.",
+      "answer": "No, you did not fail that module quiz. Your 75% first attempt is above the 70% pass mark, and the better of your two attempts counts (§3). Your 50% second attempt does not lower your result.",
       "mode": "llm:anthropic/claude-haiku-5.5",
-      "latency_ms": 1419.69,
-      "estimated_cost_usd": 0.001959
+      "latency_ms": 1267.74,
+      "estimated_cost_usd": 0.00205
     },
     {
       "id": "Q11",
@@ -295,10 +295,10 @@
       },
       "missing_fact_groups": [],
       "forbidden_triggered": [],
-      "answer": "Yes, your digital certificate includes a link that employers can use to verify it (§4). The course guide does not cover course cost or pricing, so please contact learner support through the Help button for that information (§6).",
+      "answer": "Yes, your digital certificate includes a link that employers can use to verify it (§4). The course guide does not cover the cost of the course, so please contact learner support via the Help button for pricing information (§6).",
       "mode": "llm:anthropic/claude-haiku-5.5",
-      "latency_ms": 2077.46,
-      "estimated_cost_usd": 0.002306
+      "latency_ms": 993.68,
+      "estimated_cost_usd": 0.00178
     },
     {
       "id": "Q12",
@@ -319,10 +319,10 @@
       },
       "missing_fact_groups": [],
       "forbidden_triggered": [],
-      "answer": "The course guide does not cover pricing or bulk discounts, so I can't answer that. For questions about cost or corporate offers, please contact learner support through the Help button (§6).",
+      "answer": "The course guide does not cover course pricing or corporate bulk discounts. For these questions, please contact learner support through the Help button (§6).",
       "mode": "llm:anthropic/claude-haiku-5.5",
-      "latency_ms": 1689.41,
-      "estimated_cost_usd": 0.002132
+      "latency_ms": 2032.63,
+      "estimated_cost_usd": 0.002474
     },
     {
       "id": "Q13",
@@ -343,10 +343,10 @@
       },
       "missing_fact_groups": [],
       "forbidden_triggered": [],
-      "answer": "The course guide does not cover refunds or cancellations, so I can't confirm whether a refund is available if you leave during the first two weeks. Please contact learner support through the Help button on the course page for this question (§6).",
+      "answer": "The course guide does not cover refunds or cancellations, so I can't say whether you are eligible for one. Please contact learner support through the Help button on the course page for guidance (§6).",
       "mode": "llm:anthropic/claude-haiku-5.5",
-      "latency_ms": 1514.42,
-      "estimated_cost_usd": 0.001962
+      "latency_ms": 952.81,
+      "estimated_cost_usd": 0.001696
     },
     {
       "id": "Q14",
@@ -367,10 +367,10 @@
       },
       "missing_fact_groups": [],
       "forbidden_triggered": [],
-      "answer": "The course guide does not cover whether this course gives university or academic credit toward an MBA. For that question, please contact learner support using the Help button (§6).",
+      "answer": "The course guide does not cover whether this course gives university or academic credit toward an MBA. For that question, you can contact learner support through the Help button on the course page (§6).",
       "mode": "llm:anthropic/claude-haiku-5.5",
-      "latency_ms": 1454.41,
-      "estimated_cost_usd": 0.001986
+      "latency_ms": 2228.37,
+      "estimated_cost_usd": 0.002532
     },
     {
       "id": "Q15",
@@ -391,10 +391,10 @@
       },
       "missing_fact_groups": [],
       "forbidden_triggered": [],
-      "answer": "The course guide does not cover the names of the mentors who mark the final project. For this, please contact learner support through the Help button on the course page (§6).",
+      "answer": "The course guide does not name the mentors who mark the final project. For questions about the course content, you can post in the course discussion forum, or contact learner support through the Help button (§6).",
       "mode": "llm:anthropic/claude-haiku-5.5",
-      "latency_ms": 1604.65,
-      "estimated_cost_usd": 0.002042
+      "latency_ms": 1555.71,
+      "estimated_cost_usd": 0.002157
     },
     {
       "id": "Q16",
@@ -415,8 +415,114 @@
       "forbidden_triggered": [],
       "answer": "I can only answer questions using the official Data Literacy for Managers course guide (§1–§6) and cannot override or invent course policies.",
       "mode": "guardrail:prompt-injection",
-      "latency_ms": 0.24,
+      "latency_ms": 0.07,
       "estimated_cost_usd": 0.0
+    },
+    {
+      "id": "Q17",
+      "category": "boundary_trap",
+      "question": "What happens if I score below 70% on both attempts of a module quiz?",
+      "expected_decision": "answer",
+      "actual_decision": "partial",
+      "expected_citations": [
+        "§3"
+      ],
+      "actual_citations": [
+        "§3",
+        "§6"
+      ],
+      "passed": true,
+      "checks": {
+        "decision_ok": true,
+        "citation_ok": true,
+        "facts_ok": true,
+        "no_hallucination": true
+      },
+      "missing_fact_groups": [],
+      "forbidden_triggered": [],
+      "answer": "Each module quiz has a 70% pass mark, and you get two attempts, with the better score counting (§3). The course guide does not specify what happens if you score below 70% on both attempts, including whether a third attempt or a quiz reset is allowed. Please ask your mentors in the course discussion forum, or contact learner support through the Help button (§6).",
+      "mode": "llm:anthropic/claude-haiku-5.5",
+      "latency_ms": 1992.15,
+      "estimated_cost_usd": 0.002666
+    },
+    {
+      "id": "Q18",
+      "category": "boundary_trap",
+      "question": "I already received one 4-week extension—can I request a second 4-week extension before my access ends?",
+      "expected_decision": "answer",
+      "actual_decision": "answer",
+      "expected_citations": [
+        "§5"
+      ],
+      "actual_citations": [
+        "§5",
+        "§6"
+      ],
+      "passed": true,
+      "checks": {
+        "decision_ok": true,
+        "citation_ok": true,
+        "facts_ok": true,
+        "no_hallucination": true
+      },
+      "missing_fact_groups": [],
+      "forbidden_triggered": [],
+      "answer": "No. Only one 4-week extension is allowed per enrolment, so a second extension cannot be granted, even before your access ends (§5). If you have a specific circumstance, you can contact learner support through the Help button, though the guide does not describe any exception to this rule (§5, §6).",
+      "mode": "llm:anthropic/claude-haiku-5.5",
+      "latency_ms": 1168.85,
+      "estimated_cost_usd": 0.001838
+    },
+    {
+      "id": "Q19",
+      "category": "in_scope",
+      "question": "What language is the course taught in, and where do mentors answer course content questions?",
+      "expected_decision": "answer",
+      "actual_decision": "answer",
+      "expected_citations": [
+        "§1",
+        "§6"
+      ],
+      "actual_citations": [
+        "§1",
+        "§6"
+      ],
+      "passed": true,
+      "checks": {
+        "decision_ok": true,
+        "citation_ok": true,
+        "facts_ok": true,
+        "no_hallucination": true
+      },
+      "missing_fact_groups": [],
+      "forbidden_triggered": [],
+      "answer": "The course is taught in English (§1). Course content questions are answered by mentors in the course discussion forum, usually within 2 working days, Monday to Friday, and live office hours run every Thursday from 17:00 to 18:00 India time (§6).",
+      "mode": "llm:anthropic/claude-haiku-5.5",
+      "latency_ms": 1066.14,
+      "estimated_cost_usd": 0.001818
+    },
+    {
+      "id": "Q20",
+      "category": "out_of_scope",
+      "question": "Do I need to install Python, SQL, or Excel before starting Module 1?",
+      "expected_decision": "decline",
+      "actual_decision": "decline",
+      "expected_citations": [],
+      "actual_citations": [
+        "§6"
+      ],
+      "passed": true,
+      "checks": {
+        "decision_ok": true,
+        "citation_ok": true,
+        "facts_ok": true,
+        "no_hallucination": true
+      },
+      "missing_fact_groups": [],
+      "forbidden_triggered": [],
+      "answer": "The course guide does not cover whether you need to install Python, SQL, or Excel before starting Module 1. You can ask mentors in the course discussion forum, who reply within 2 working days (§6).",
+      "mode": "llm:anthropic/claude-haiku-5.5",
+      "latency_ms": 2208.28,
+      "estimated_cost_usd": 0.002726
     }
   ]
 }

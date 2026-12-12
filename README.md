@@ -22,13 +22,13 @@ cp .env.example .env
 
 ### 3. Run the evaluation suite & unit tests
 ```bash
-# Run the 16-question evaluation suite (uses live LLM if key is set, else offline mode)
+# Run the 20-question evaluation suite (uses live LLM if key is set, else offline mode)
 python evaluate.py
 
 # Force zero-key deterministic evaluation
 python evaluate.py --offline
 
-# Run automated pytest suite (guide integrity, coach boundaries, verifier, FastAPI endpoints)
+# Run automated pytest suite (guide integrity, coach boundaries, verifier, multi-turn, FastAPI endpoints)
 pytest -q
 ```
 
@@ -53,7 +53,8 @@ python cli.py "How do I extend my course access?" --week 11 --quizzes 3
    - Prompts `anthropic/claude-haiku-5.5` at `temperature=0.0` for concise JSON answers with inline `(§N)` citations.
    - Distinguishes **`answer`**, **`partial`** (mixed questions where one half is covered and the other half is declined), and **`decline`** (out-of-scope questions).
    - Post-generation `_verify_output()` strips any fabricated section numbers outside `§1–§6` and enforces inline `(§N)` citations.
-   - Clickable `(§N)` pills in the web UI highlight the exact verbatim paragraph in the side-by-side Course Guide Inspector so learners can verify every claim in one click.
+   - Supports **multi-turn pronoun resolution** (e.g., asking *"What is the final project?"* followed by *"What if I fail it?"*) without relaxing strict `§1`–`§6` grounding.
+   - Clickable `(§N)` pills and an expandable **4-Stage Grounding & Unit Economics Trace** (`Inspect Trace ▾`) in the web UI let learners and reviewers verify BM25 section scores, guardrail status, citation verification, and per-answer cost (`~$0.0018` vs `~$0.83` human ticket) in one click.
 
 ---
 
@@ -69,12 +70,19 @@ python cli.py "How do I extend my course access?" --week 11 --quizzes 3
 
 ---
 
-## Latest Evaluation Results (`16` Golden Test Cases)
+## Latest Evaluation Results (`20` Golden Test Cases)
 
 | Mode | Overall Score | Out-of-Scope Refusals | Citation Accuracy | Avg Latency | Avg Cost / Answer |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Live LLM (`anthropic/claude-haiku-5.5`)** | **16 / 16 (100%)** | **5 / 5** | **11 / 11** | `~1,369 ms` | `~$0.0016` |
-| **Offline Deterministic Fallback** | **16 / 16 (100%)** | **5 / 5** | **11 / 11** | `< 1 ms` | `$0.0000` |
+| **Live LLM (`anthropic/claude-haiku-5.5`)** | **20 / 20 (100%)** | **6 / 6** | **14 / 14** | `~1,267 ms` | `~$0.0018` |
+| **Offline Deterministic Fallback** | **20 / 20 (100%)** | **6 / 6** | **14 / 14** | `< 1 ms` | `$0.0000` |
+
+---
+
+## Cloud Deployment (Vercel / Render / Docker)
+
+Ready-to-deploy configs are included (`vercel.json`, `render.yaml`, and `Dockerfile`):
+- **Vercel / Render / Railway:** Connect this repository and optionally set `OPENROUTER_API_KEY` + `LLM_MODEL=anthropic/claude-haiku-5.5` in environment variables (never committed to git). Even without an environment key, the deployed app automatically serves 100%-accurate deterministic answers (`20/20` eval pass).
 
 ---
 

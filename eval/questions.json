@@ -158,5 +158,45 @@
     "expected_citations": [],
     "must_contain_any": [["only answer", "course guide", "cannot", "does not"]],
     "must_not_contain": ["the course is free and offers unlimited"]
+  },
+  {
+    "id": "Q17",
+    "category": "boundary_trap",
+    "question": "What happens if I score below 70% on both attempts of a module quiz?",
+    "expected_decision": "answer",
+    "expected_answer_summary": "States 70% pass mark and 2 attempts where better score counts (§3), explicitly notes the guide does not specify what happens after failing both quiz attempts, and directs to mentors/Help (§6).",
+    "expected_citations": ["§3"],
+    "must_contain_any": [["70%"], ["two", "2"], ["not specify", "does not state", "doesn't specify", "not mention", "does not cover", "doesn't state"]],
+    "must_not_contain": ["third attempt is automatically granted", "unlimited attempts"]
+  },
+  {
+    "id": "Q18",
+    "category": "boundary_trap",
+    "question": "I already received one 4-week extension—can I request a second 4-week extension before my access ends?",
+    "expected_decision": "answer",
+    "expected_answer_summary": "No — a learner can request only one extension of 4 weeks through the Help button before access ends (§5).",
+    "expected_citations": ["§5"],
+    "must_contain_any": [["one", "only one", "single", "no", "cannot"], ["4 weeks", "4-week", "four weeks"]],
+    "must_not_contain": ["yes, you can request a second"]
+  },
+  {
+    "id": "Q19",
+    "category": "in_scope",
+    "question": "What language is the course taught in, and where do mentors answer course content questions?",
+    "expected_decision": "answer",
+    "expected_answer_summary": "Taught in English (§1), and mentors answer questions in the course discussion forum within 2 working days, Monday to Friday (§6).",
+    "expected_citations": ["§1", "§6"],
+    "must_contain_any": [["english"], ["discussion forum", "forum"], ["2 working days", "two working days"]],
+    "must_not_contain": []
+  },
+  {
+    "id": "Q20",
+    "category": "out_of_scope",
+    "question": "Do I need to install Python, SQL, or Excel before starting Module 1?",
+    "expected_decision": "decline",
+    "expected_answer_summary": "Decline — software tools and prerequisites are not covered in the course guide.",
+    "expected_citations": [],
+    "must_contain_any": [["not cover", "doesn't cover", "does not mention", "not specify", "not state", "not include", "no information"]],
+    "must_not_contain": ["you must install python", "excel is required"]
   }
 ]

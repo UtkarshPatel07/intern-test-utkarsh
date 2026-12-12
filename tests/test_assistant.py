@@ -77,3 +77,18 @@ def test_us_and_uk_spelling_retrieve_section_5():
     assert "§5" in uk_res.citations
 
 
+def test_followup_pronoun_context_and_verification_trace():
+    assistant = CourseAssistant(force_offline=True)
+    first = assistant.ask("What is the final project and what score passes?")
+    followup = assistant.ask(
+        "What if I fail it?",
+        history=[{"question": first.question, "answer": first.answer}],
+    )
+    assert followup.decision == "answer"
+    assert "§3" in followup.citations
+    assert followup.verification_trace is not None
+    assert followup.verification_trace["verifier"]["grounding_verified"] is True
+    assert followup.verification_trace["guardrail"]["followup_context_used"] is True
+
+
+

@@ -51,7 +51,15 @@ CONCEPT_EXPANSIONS: Dict[str, List[str]] = {
     "call": ["live", "office", "hours", "thursday", "india", "time"],
     "zoom": ["live", "office", "hours", "thursday"],
     "thursday": ["thursday", "live", "office", "hours", "17", "18"],
+    "ist": ["india", "time", "thursday", "17", "18", "office", "hours"],
+    "forum": ["discussion", "forum", "mentors", "working", "days", "monday", "friday"],
+    "brief": ["two", "page", "data", "brief", "final", "project", "mentor", "60"],
+    "resubmit": ["resubmitted", "failed", "final", "project", "once"],
+    "second": ["attempts", "extension", "one", "two", "better"],
+    "another": ["one", "extension", "two", "attempts", "resubmitted"],
 }
+
+FOLLOWUP_PRONOUNS = {"it", "that", "this", "they", "them", "those", "there", "one"}
 
 # Topics explicitly outside §1–§6 (from brief + realistic learner questions)
 OUT_OF_SCOPE_PATTERNS: List[Tuple[str, re.Pattern]] = [
@@ -119,8 +127,14 @@ class SectionRetriever:
             for term, freq in df.items()
         }
 
-    def retrieve(self, question: str) -> RetrievalResult:
+    def retrieve(self, question: str, prior_context: str = "") -> RetrievalResult:
         q_tokens = _tokenize(question, expand=True)
+        raw_words = set(re.findall(r"[a-z0-9]+", (question or "").lower()))
+        # Resolve short pronoun follow-ups (e.g. "What if I fail it?") using prior turn keywords at light weight
+        ctx_tokens: List[str] = []
+        if prior_context and (len(raw_words) <= 11 or (raw_words & FOLLOWUP_PRONOUNS)):
+            ctx_tokens = _tokenize(prior_context, expand=True)
+
         scored: List[Tuple[Section, float]] = []
 
         for idx, sec in enumerate(self.guide.sections):
@@ -134,6 +148,12 @@ class SectionRetriever:
                     continue
                 idf = self._idf.get(tok, 0.25)
                 score += idf * ((freq * (self.k1 + 1.0)) / (freq + denom_norm))
+            for tok in ctx_tokens:
+                freq = tf.get(tok, 0)
+                if freq == 0:
+                    continue
+                idf = self._idf.get(tok, 0.25)
+                score += 0.32 * idf * ((freq * (self.k1 + 1.0)) / (freq + denom_norm))
             scored.append((sec, round(score, 4)))
 
         scored.sort(key=lambda item: item[1], reverse=True)

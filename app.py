@@ -41,9 +41,15 @@ class LearnerContextPayload(BaseModel):
     extension_granted: bool = False
 
 
+class ConversationTurn(BaseModel):
+    question: str = Field(..., max_length=400)
+    answer: str = Field(default="", max_length=800)
+
+
 class AskRequest(BaseModel):
     question: str = Field(..., min_length=1, max_length=600)
     learner_context: Optional[LearnerContextPayload] = None
+    history: Optional[List[ConversationTurn]] = None
 
 
 class FeedbackRequest(BaseModel):
@@ -106,7 +112,12 @@ def ask_question(req: AskRequest) -> dict:
         if req.learner_context is not None
         else None
     )
-    resp = assistant.ask(q, learner_status=status)
+    history_dicts = (
+        [{"question": t.question, "answer": t.answer} for t in req.history[-2:]]
+        if req.history
+        else None
+    )
+    resp = assistant.ask(q, learner_status=status, history=history_dicts)
     return resp.to_dict()
 
 
@@ -135,4 +146,5 @@ def report_wrong_answer(req: FeedbackRequest) -> dict:
 
 if __name__ == "__main__":
     port = int(os.getenv("PORT", "8050"))
-    uvicorn.run(app, host="127.0.0.1", port=port)
+    host = os.getenv("HOST", "0.0.0.0" if os.getenv("RENDER") or os.getenv("RAILWAY_ENVIRONMENT") or os.getenv("SPACE_ID") else "127.0.0.1")
+    uvicorn.run(app, host=host, port=port)
