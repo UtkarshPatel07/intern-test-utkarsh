@@ -98,12 +98,26 @@
 [data-view-mode="learner"] .eng-only,
 [data-view-mode="learner"] .eng-only-flex,
 [data-view-mode="learner"] .eng-only-block,
-[data-view-mode="learner"] .trace-drawer {
+[data-view-mode="learner"] .trace-drawer,
+[data-view-mode="learner"] .turn[data-scope="engineer"] {
   display: none !important;
 }
 
-[data-view-mode="engineer"] .learner-only {
+[data-view-mode="engineer"] .learner-only,
+[data-view-mode="engineer"] .turn[data-scope="learner"] {
   display: none !important;
+}
+
+.persona-switch-divider {
+  text-align: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border: 1px dashed var(--border-strong);
+  border-radius: 999px;
+  padding: 0.22rem 0.75rem;
+  align-self: center;
 }
 
 .mode-switch {

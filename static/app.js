@@ -2,7 +2,18 @@ let guideSections = [];
 let guideMap = {};
 let evalReportCache = null;
 let activeEvalFilter = 'all';
-let conversationHistory = [];
+let chatHistories = {
+  learner: [],
+  engineer: [],
+};
+
+function getActiveViewMode() {
+  return document.documentElement.getAttribute('data-view-mode') === 'engineer' ? 'engineer' : 'learner';
+}
+
+function getContextFingerprint(ctx) {
+  return `${ctx.weeks_enrolled}|${ctx.quizzes_passed}|${ctx.final_project_passed}|${ctx.extension_granted}`;
+}
 
 const PERSONAS = {
   starter: { label: 'Week 1 · New', weeks_enrolled: 1.0, quizzes_passed: 0, final_project_passed: false, extension_granted: false },
@@ -34,6 +45,28 @@ async function initPortal() {
   await Promise.all([loadHealth(), loadGuide(), updateCoach(), prefetchEvalScore()]);
 }
 
+function syncWorkspaceControls() {
+  const mode = getActiveViewMode();
+  const turnsInScope = document.querySelectorAll(`.turn[data-scope="${mode}"]`).length;
+  const hero = document.getElementById('welcome-hero');
+  if (hero) hero.hidden = turnsInScope > 0;
+
+  const clrEng = document.getElementById('clear-chat-btn-eng');
+  const clrLrn = document.getElementById('clear-chat-btn-learner');
+  const expBtn = document.getElementById('export-chat-btn');
+  if (clrEng) clrEng.hidden = chatHistories.engineer.length === 0;
+  if (clrLrn) clrLrn.hidden = chatHistories.learner.length === 0;
+  if (expBtn) expBtn.hidden = chatHistories.engineer.length === 0;
+
+  const count = chatHistories.engineer.length;
+  const ind = document.getElementById('context-indicator');
+  if (ind) {
+    ind.textContent = count
+      ? `Engineering Sandbox · §1–§6 Grounded (${count} ${count === 1 ? 'turn' : 'turns'})`
+      : 'Engineering Sandbox · Closed-Book §1–§6';
+  }
+}
+
 function setViewMode(mode) {
   const cleanMode = mode === 'engineer' ? 'engineer' : 'learner';
   document.documentElement.setAttribute('data-view-mode', cleanMode);
@@ -47,6 +80,7 @@ function setViewMode(mode) {
   if (cleanMode === 'learner') {
     switchTab('assistant');
   }
+  syncWorkspaceControls();
 }
 
 function setupKeyboardShortcuts() {
@@ -88,6 +122,14 @@ function toggleSimStudio() {
   btn.setAttribute('aria-expanded', String(willOpen));
 }
 
+function clearScopeChat(scope) {
+  chatHistories[scope] = [];
+  const feed = document.getElementById('chat-feed');
+  if (feed) {
+    feed.querySelectorAll(`.turn[data-scope="${scope}"]`).forEach((t) => t.remove());
+  }
+}
+
 function applyPersona(key) {
   const p = PERSONAS[key];
   if (!p) return;
@@ -102,6 +144,19 @@ function applyPersona(key) {
   document.querySelectorAll('.persona-pill').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.persona === key);
   });
+
+  // Switching to a different simulated student gives Learner View a fresh session for that student
+  clearScopeChat('learner');
+  if (chatHistories.engineer.length > 0) {
+    const feed = document.getElementById('chat-feed');
+    const div = document.createElement('div');
+    div.className = 'turn persona-switch-divider';
+    div.dataset.scope = 'engineer';
+    div.textContent = `Switched simulated LMS profile → ${p.label}`;
+    feed.appendChild(div);
+    feed.scrollTop = feed.scrollHeight;
+  }
+  syncWorkspaceControls();
   updateCoach();
 }
 
@@ -110,6 +165,8 @@ function onManualSlider() {
   const ctx = getLearnerContext();
   const lbl = document.getElementById('active-persona-label');
   if (lbl) lbl.textContent = `Custom · Wk ${ctx.weeks_enrolled} (${ctx.quizzes_passed}/6)`;
+  clearScopeChat('learner');
+  syncWorkspaceControls();
   updateCoach();
 }
 
@@ -325,29 +382,22 @@ function askPreset(questionText) {
 }
 
 function resetConversation() {
-  conversationHistory = [];
-  const feed = document.getElementById('chat-feed');
-  feed.querySelectorAll('.turn').forEach((t) => t.remove());
-  const hero = document.getElementById('welcome-hero');
-  if (hero) hero.hidden = false;
-  const clrEng = document.getElementById('clear-chat-btn-eng');
-  const clrLrn = document.getElementById('clear-chat-btn-learner');
-  if (clrEng) clrEng.hidden = true;
-  if (clrLrn) clrLrn.hidden = true;
-  document.getElementById('export-chat-btn').hidden = true;
-  document.getElementById('context-indicator').textContent = 'Closed-Book Mode · Strictly §1–§6';
+  const scope = getActiveViewMode();
+  clearScopeChat(scope);
+  syncWorkspaceControls();
   highlightSections([]);
 }
 
 function exportTranscript() {
-  if (!conversationHistory.length) return;
+  const activeHistory = chatHistories[getActiveViewMode()];
+  if (!activeHistory.length) return;
   const lines = [
     '# Kintric Course Assistant — Grounded Session Transcript',
     `Course: Data Literacy for Managers (§1–§6)`,
     `Exported: ${new Date().toISOString()}`,
     '',
   ];
-  conversationHistory.forEach((turn, idx) => {
+  activeHistory.forEach((turn, idx) => {
     lines.push(`### Q${idx + 1}: ${turn.question}`);
     lines.push(`- **Decision:** \`${turn.decision}\` | **Citations:** ${(turn.citations || []).join(', ') || 'None'}`);
     lines.push(`- **Answer:** ${turn.answer}`);
@@ -436,17 +486,14 @@ async function submitQuestion(e) {
   const q = input.value.trim();
   if (!q) return;
 
-  const hero = document.getElementById('welcome-hero');
-  if (hero) hero.hidden = true;
-  const clrEng = document.getElementById('clear-chat-btn-eng');
-  const clrLrn = document.getElementById('clear-chat-btn-learner');
-  if (clrEng) clrEng.hidden = false;
-  if (clrLrn) clrLrn.hidden = false;
-  document.getElementById('export-chat-btn').hidden = false;
+  const scope = getActiveViewMode();
+  const learnerCtx = getLearnerContext();
+  const ctxFp = getContextFingerprint(learnerCtx);
 
   const feed = document.getElementById('chat-feed');
   const turn = document.createElement('div');
   turn.className = 'turn';
+  turn.dataset.scope = scope;
   turn.innerHTML = `
     <div class="bubble-user">${escapeHtml(q)}</div>
     <div class="card-assistant">
@@ -457,12 +504,17 @@ async function submitQuestion(e) {
     </div>
   `;
   feed.appendChild(turn);
+  syncWorkspaceControls();
   feed.scrollTop = feed.scrollHeight;
 
-  const priorHistory = conversationHistory.slice(-2).map((h) => ({
-    question: h.question,
-    answer: h.answer,
-  }));
+  // Only link multi-turn follow-up history from the SAME chat scope and SAME simulated learner profile
+  const priorHistory = chatHistories[scope]
+    .filter((h) => h.ctxFp === ctxFp)
+    .slice(-2)
+    .map((h) => ({
+      question: h.question,
+      answer: h.answer,
+    }));
 
   input.value = '';
   input.style.height = 'auto';
@@ -474,7 +526,7 @@ async function submitQuestion(e) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         question: q,
-        learner_context: getLearnerContext(),
+        learner_context: learnerCtx,
         history: priorHistory,
       }),
     });
@@ -517,14 +569,14 @@ async function submitQuestion(e) {
       </div>
     `;
 
-    conversationHistory.push({
+    chatHistories[scope].push({
       question: q,
       answer: data.answer,
       decision: data.decision,
       citations: data.citations || [],
+      ctxFp,
     });
-    document.getElementById('context-indicator').textContent =
-      `Closed-Book §1–§6 · Multi-Turn Context Active (${conversationHistory.length} ${conversationHistory.length === 1 ? 'turn' : 'turns'})`;
+    syncWorkspaceControls();
 
     highlightSections(data.citations || []);
     if (data.citations && data.citations.length && window.innerWidth > 960) {
