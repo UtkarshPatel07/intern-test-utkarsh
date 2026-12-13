@@ -2,6 +2,9 @@
 
 A strictly grounded learner assistant and proactive deadline coach for the fictional course **Data Literacy for Managers**, built using only sections `§1` to `§6` of the official course guide.
 
+**Live Interactive Demo:** **https://intern-test-utkarsh.vercel.app**
+*(Opens in clean customer-facing **Learner View** by default — click **`</> Engineering`** in the top-right header to inspect the LMS Telemetry Simulator, 4-Stage Grounding & Cost Trace, and 20/20 Evaluation Suite!)*
+
 ---
 
 ## Quickstart (Under 2 Minutes)
