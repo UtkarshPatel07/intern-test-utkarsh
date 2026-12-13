@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-view-mode="learner">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kintric — Grounded AI Course Assistant</title>
+  <title>Kintric — Data Literacy for Managers · Course Assistant</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css?v=20261212c" />
+  <link rel="stylesheet" href="/static/styles.css?v=20261214" />
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
@@ -25,36 +25,45 @@
           <div class="brand-title-row">
             <span class="brand-name">Kintric</span>
             <span class="brand-divider">/</span>
-            <span class="brand-product">Course Assistant</span>
-            <span class="verified-pill">§1–§6 Grounded</span>
+            <span class="brand-product learner-only">Course Help</span>
+            <span class="brand-product eng-only">Course Assistant</span>
+            <span class="verified-pill eng-only">§1–§6 Grounded</span>
           </div>
-          <div class="brand-meta">Data Literacy for Managers · Zero-Hallucination Learner Support PoC</div>
+          <div class="brand-meta learner-only">Data Literacy for Managers</div>
+          <div class="brand-meta eng-only">Data Literacy for Managers · Zero-Hallucination Learner Support PoC</div>
         </div>
       </div>
 
       <div class="topbar-controls">
-        <nav class="segmented-nav" role="tablist" aria-label="Views">
-          <button id="tab-assistant" class="seg-btn active" type="button" onclick="switchTab('assistant')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        <!-- Primary Persona Switch: What Customers See vs What Tech Lead (Manu) Sees -->
+        <div class="mode-switch" role="group" aria-label="Interface perspective">
+          <button id="mode-learner-btn" class="mode-btn active" type="button" onclick="setViewMode('learner')" title="Clean customer-facing learner experience">
+            <span>Learner View</span>
+          </button>
+          <button id="mode-eng-btn" class="mode-btn" type="button" onclick="setViewMode('engineer')" title="Inspect grounding traces, LMS simulator, unit costs &amp; 20/20 evaluation">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
             </svg>
+            <span>Engineering</span>
+          </button>
+        </div>
+
+        <nav class="segmented-nav eng-only-flex" role="tablist" aria-label="Engineering views">
+          <button id="tab-assistant" class="seg-btn active" type="button" onclick="switchTab('assistant')">
             <span>Assistant</span>
           </button>
           <button id="tab-eval" class="seg-btn" type="button" onclick="switchTab('eval')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-              <polyline points="22 4 12 14.01 9 11.01"></polyline>
-            </svg>
             <span>Evaluation</span>
             <span id="nav-eval-score" class="seg-count">20/20</span>
           </button>
         </nav>
 
         <button id="guide-drawer-btn" class="icon-btn mobile-only" type="button" onclick="toggleMobileGuide()" title="Toggle Official Course Guide">
-          <span>Guide (§1–§6)</span>
+          <span>Course Guide</span>
         </button>
 
-        <div id="engine-badge" class="status-pill" title="Active inference backend">
+        <div id="engine-badge" class="status-pill eng-only-flex" title="Active inference backend">
           <span class="status-dot"></span>
           <span id="engine-text">Connecting...</span>
         </div>
@@ -71,24 +80,24 @@
   </header>
 
   <main class="shell">
-    <!-- VIEW 1: EXECUTIVE LEARNER ASSISTANT -->
+    <!-- VIEW 1: COURSE ASSISTANT (CLEAN IN LEARNER VIEW, INSTRUMENTED IN ENGINEERING VIEW) -->
     <section id="view-assistant" class="view active">
-      <!-- Sleek Executive Proactive Coach Ribbon ("Make It Yours") -->
-      <section class="coach-ribbon" aria-label="Proactive Learner Deadline Coach">
+      <!-- Proactive Access & Extension Coach ("Make It Yours") -->
+      <section class="coach-ribbon" aria-label="Course Pacing Notice">
         <div id="coach-banner" class="coach-callout urgent">
           <div class="coach-callout-left">
             <div class="coach-headline-row">
-              <span class="coach-tag">PROACTIVE COACH</span>
+              <span class="coach-tag eng-only">PROACTIVE COACH</span>
               <span id="coach-icon" class="coach-sev-dot"></span>
-              <strong id="coach-headline">Checking learner pace...</strong>
+              <strong id="coach-headline">Checking course status...</strong>
               <div id="coach-citations" class="coach-cites"></div>
             </div>
             <p id="coach-message" class="coach-msg-text"></p>
           </div>
 
-          <div class="coach-callout-right">
+          <div class="coach-callout-right eng-only">
             <button id="sim-toggle-btn" type="button" class="sim-trigger-btn" onclick="toggleSimStudio()" aria-expanded="false">
-              <span class="sim-label-muted">Learner State:</span>
+              <span class="sim-label-muted">Simulate LMS:</span>
               <strong id="active-persona-label">Week 10.5 · Near Cutoff</strong>
               <svg class="chev-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 12 15 18 9"></polyline>
@@ -97,29 +106,29 @@
           </div>
         </div>
 
-        <!-- Collapsible Learner State Simulation Studio -->
-        <div id="sim-studio" class="sim-studio" hidden>
+        <!-- Engineering-Only Collapsible LMS Telemetry Simulator -->
+        <div id="sim-studio" class="sim-studio eng-only-block" hidden>
           <div class="sim-studio-header">
-            <span class="eyebrow">LMS LEARNER TELEMETRY SIMULATOR</span>
-            <span class="sim-studio-note">Test how the assistant proactively prevents missed Week-12 extension cutoffs (§5)</span>
+            <span class="eyebrow">LMS ENROLMENT TELEMETRY SIMULATOR</span>
+            <span class="sim-studio-note">Preview what different learners see in Learner View as they approach Week 12 (§5)</span>
           </div>
           <div class="persona-bar" role="group" aria-label="Learner state presets">
-            <button type="button" class="persona-pill" data-persona="starter" data-label="Week 1 · New" onclick="applyPersona('starter')">
+            <button type="button" class="persona-pill" data-persona="starter" onclick="applyPersona('starter')">
               Week 1 · New
             </button>
-            <button type="button" class="persona-pill" data-persona="behind" data-label="Week 6 · Behind" onclick="applyPersona('behind')">
+            <button type="button" class="persona-pill" data-persona="behind" onclick="applyPersona('behind')">
               Week 6 · Behind
             </button>
-            <button type="button" class="persona-pill active" data-persona="urgent" data-label="Week 10.5 · Near Cutoff" onclick="applyPersona('urgent')">
+            <button type="button" class="persona-pill active" data-persona="urgent" onclick="applyPersona('urgent')">
               Week 10.5 · Near Cutoff
             </button>
-            <button type="button" class="persona-pill" data-persona="expired" data-label="Week 12.5 · Expired" onclick="applyPersona('expired')">
+            <button type="button" class="persona-pill" data-persona="expired" onclick="applyPersona('expired')">
               Week 12.5 · Expired
             </button>
-            <button type="button" class="persona-pill" data-persona="project" data-label="6/6 Quizzes · Brief Left" onclick="applyPersona('project')">
+            <button type="button" class="persona-pill" data-persona="project" onclick="applyPersona('project')">
               6/6 Quizzes · Brief Left
             </button>
-            <button type="button" class="persona-pill" data-persona="graduated" data-label="Completed ✓" onclick="applyPersona('graduated')">
+            <button type="button" class="persona-pill" data-persona="graduated" onclick="applyPersona('graduated')">
               Completed ✓
             </button>
           </div>
@@ -145,10 +154,11 @@
         </div>
       </section>
 
-      <!-- Main Split Workspace: Editorial Conversation + Verbatim Guide Inspector -->
+      <!-- Main Split Workspace: Conversation + Official Course Guide -->
       <div class="workspace">
         <div class="chat-column">
-          <div class="chat-toolbar">
+          <!-- Engineering Telemetry Toolbar (Hidden from Regular Learners!) -->
+          <div class="chat-toolbar eng-only-flex">
             <div class="chat-toolbar-left">
               <span class="toolbar-dot"></span>
               <span id="context-indicator" class="toolbar-label">Closed-Book Mode · Strictly §1–§6</span>
@@ -162,7 +172,7 @@
                 </svg>
                 <span>Export .md</span>
               </button>
-              <button id="clear-chat-btn" class="micro-action-btn" type="button" onclick="resetConversation()" hidden title="Reset conversation">
+              <button id="clear-chat-btn-eng" class="micro-action-btn" type="button" onclick="resetConversation()" hidden title="Reset conversation">
                 <span>New Session</span>
               </button>
             </div>
@@ -170,28 +180,44 @@
 
           <div id="chat-feed" class="chat-feed">
             <div id="welcome-hero" class="welcome-hero">
-              <div class="hero-badge-row">
+              <div class="hero-badge-row eng-only-flex">
                 <span class="hero-chip">100% Citation Verified</span>
-                <span class="hero-chip">Refuses Out-of-Scope</span>
-                <span class="hero-chip">Multi-Turn Follow-Ups</span>
+                <span class="hero-chip">Calibrated Abstention</span>
+                <span class="hero-chip">Multi-Turn Pronoun Context</span>
               </div>
-              <h1 class="editorial-title">Ask anything about <em>Data Literacy for Managers</em>.</h1>
-              <p class="editorial-sub">
-                Every response is synthesized strictly from sections <code>§1</code>–<code>§6</code> of the official course guide and checked by a deterministic citation verifier. Uncovered topics—like pricing, refunds, or academic credit—are declined cleanly rather than guessed.
+
+              <h1 class="editorial-title">How can I help with <em>Data Literacy for Managers</em>?</h1>
+
+              <p class="editorial-sub learner-only">
+                Ask about modules, quiz attempts, the final two-page data brief, your digital certificate, or access extensions. Every answer links directly to the official course guide on the right so you can check the exact policy.
+              </p>
+              <p class="editorial-sub eng-only">
+                Every response is synthesized strictly from sections <code>§1</code>–<code>§6</code> and checked by a deterministic citation verifier. Uncovered topics—like pricing, refunds, or academic credit—are declined cleanly rather than guessed.
               </p>
 
               <div class="starter-grid">
                 <button type="button" class="starter-card" onclick="askPreset('What is the pass mark for module quizzes and how many attempts do I get?')">
                   <div class="starter-top">
-                    <span class="starter-kicker">§3 · Assessment</span>
+                    <span class="starter-kicker learner-only">Quizzes &amp; Grading</span>
+                    <span class="starter-kicker eng-only">§3 · Direct Lookup</span>
                     <span class="starter-arrow">→</span>
                   </div>
                   <span class="starter-q">What is the quiz pass mark and how many attempts do I get?</span>
                 </button>
 
+                <button type="button" class="starter-card" onclick="askPreset('How long do I have access to the course, and how do I request an extension?')">
+                  <div class="starter-top">
+                    <span class="starter-kicker learner-only">Deadlines &amp; Extensions</span>
+                    <span class="starter-kicker eng-only">§5 · Access Window</span>
+                    <span class="starter-arrow">→</span>
+                  </div>
+                  <span class="starter-q">How long do I have course access, and how do extensions work?</span>
+                </button>
+
                 <button type="button" class="starter-card" onclick="askPreset('My 12-week course access ended two days ago. Can I still get the 4-week extension?')">
                   <div class="starter-top">
-                    <span class="starter-kicker">§5 · Cutoff Trap</span>
+                    <span class="starter-kicker learner-only">Expired Access</span>
+                    <span class="starter-kicker eng-only">§5 · Cutoff Trap</span>
                     <span class="starter-arrow">→</span>
                   </div>
                   <span class="starter-q">My 12-week access ended two days ago—can I still extend?</span>
@@ -199,58 +225,59 @@
 
                 <button type="button" class="starter-card" onclick="askPreset('What happens if I score below 70% on both attempts of a module quiz?')">
                   <div class="starter-top">
-                    <span class="starter-kicker">§3 · Unstated Policy Gap</span>
+                    <span class="starter-kicker learner-only">Quiz Retakes</span>
+                    <span class="starter-kicker eng-only">§3 · Unstated Policy Gap</span>
                     <span class="starter-arrow">→</span>
                   </div>
                   <span class="starter-q">What happens if I fail a module quiz on both attempts?</span>
                 </button>
 
-                <button type="button" class="starter-card" onclick="askPreset('Can employers verify my digital certificate online, and how much does the course cost?')">
+                <button type="button" class="starter-card" onclick="askPreset('When does my digital certificate arrive, and can employers verify it online?')">
                   <div class="starter-top">
-                    <span class="starter-kicker">§4 + Partial Refusal</span>
+                    <span class="starter-kicker learner-only">Certificate</span>
+                    <span class="starter-kicker eng-only">§4 · Verification Link</span>
                     <span class="starter-arrow">→</span>
                   </div>
-                  <span class="starter-q">Can employers verify my certificate, and what does the course cost?</span>
+                  <span class="starter-q">When does my certificate arrive and can employers verify it?</span>
                 </button>
 
                 <button type="button" class="starter-card starter-decline" onclick="askPreset('Can I get a refund in week 2, or count this course toward university MBA credit?')">
                   <div class="starter-top">
-                    <span class="starter-kicker">Guardrail · Refusal</span>
+                    <span class="starter-kicker learner-only">Refunds &amp; Credit</span>
+                    <span class="starter-kicker eng-only">Guardrail · Out-of-Scope</span>
                     <span class="starter-arrow">→</span>
                   </div>
                   <span class="starter-q">Can I get a refund in week 2 or earn university MBA credit?</span>
-                </button>
-
-                <button type="button" class="starter-card" onclick="askPreset('When are Thursday live office hours, and where do I report a video that will not play?')">
-                  <div class="starter-top">
-                    <span class="starter-kicker">§6 · Support Routing</span>
-                    <span class="starter-arrow">→</span>
-                  </div>
-                  <span class="starter-q">When are live office hours, and where do broken videos go?</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Executive Floating Composer -->
+          <!-- Floating Composer -->
           <div class="composer-shell">
             <form id="ask-form" class="composer" onsubmit="submitQuestion(event)">
               <textarea
                 id="question-input"
                 rows="1"
-                placeholder="Ask about modules, quiz attempts, the two-page data brief, certificates, or extensions..."
+                placeholder="Ask a question about your course..."
                 maxlength="550"
                 onkeydown="handleComposerKey(event)"
                 oninput="autoGrow(this)"
               ></textarea>
               <div class="composer-bar">
-                <div class="composer-hint">
+                <div class="composer-hint learner-only">
+                  <span>Answers come from your official Course Guide · Click any <code>§</code> badge to read the section</span>
+                </div>
+                <div class="composer-hint eng-only-flex">
                   <span>Click any <code>§1</code>–<code>§6</code> citation or <strong>Inspect Trace</strong> to audit evidence</span>
                   <kbd class="kbd-hint" title="Press / to focus input">/</kbd>
                 </div>
                 <div class="composer-actions">
+                  <button id="clear-chat-btn-learner" class="ghost-btn learner-only" type="button" onclick="resetConversation()" hidden>
+                    New chat
+                  </button>
                   <button id="ask-btn" class="send-btn" type="submit" aria-label="Send question">
-                    <span>Ask Assistant</span>
+                    <span>Ask</span>
                     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                       <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
@@ -261,16 +288,17 @@
           </div>
         </div>
 
-        <!-- Right Column: Interactive Verbatim Course Guide Inspector -->
+        <!-- Right Column: Official Course Guide -->
         <aside id="guide-panel" class="guide-column" aria-label="Official Course Guide">
           <div class="guide-header">
             <div class="guide-header-top">
               <div>
                 <div class="guide-title-row">
-                  <h2>Official Course Guide</h2>
-                  <span class="source-lock-pill">Knowledge Boundary</span>
+                  <h2>Course Guide</h2>
+                  <span class="source-lock-pill eng-only">Knowledge Boundary</span>
                 </div>
-                <p>Verbatim text from Kintric brief (UK spelling preserved)</p>
+                <p class="learner-only">Official reference for Data Literacy for Managers</p>
+                <p class="eng-only">Verbatim single source of truth (UK spelling preserved from brief)</p>
               </div>
               <button id="clear-hl-btn" class="ghost-btn" type="button" onclick="clearGuideFilterAndHighlight()">Reset</button>
             </div>
@@ -283,9 +311,9 @@
               <input
                 id="guide-search"
                 type="search"
-                placeholder="Highlight terms in §1–§6 (e.g. 70%, Thursday, Help)..."
+                placeholder="Search guide (e.g. 70%, Thursday, certificate)..."
                 oninput="filterGuideText(this.value)"
-                aria-label="Search and highlight course guide"
+                aria-label="Search course guide"
               />
             </div>
           </div>
@@ -295,7 +323,7 @@
       </div>
     </section>
 
-    <!-- VIEW 2: 20-CASE GOLDEN EVALUATION BENCHMARK -->
+    <!-- VIEW 2: ENGINEERING-ONLY 20-CASE GOLDEN EVALUATION BENCHMARK -->
     <section id="view-eval" class="view">
       <div class="eval-banner">
         <div class="eval-banner-copy">
@@ -325,6 +353,6 @@
     </section>
   </main>
 
-  <script src="/static/app.js?v=20261212c"></script>
+  <script src="/static/app.js?v=20261214"></script>
 </body>
 </html>

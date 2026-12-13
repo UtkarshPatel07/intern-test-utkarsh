@@ -28,8 +28,25 @@ const SUN_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" str
 async function initPortal() {
   const savedTheme = localStorage.getItem('kintric-theme') || 'light';
   setTheme(savedTheme);
+  const savedMode = localStorage.getItem('kintric-view-mode') || 'learner';
+  setViewMode(savedMode);
   setupKeyboardShortcuts();
   await Promise.all([loadHealth(), loadGuide(), updateCoach(), prefetchEvalScore()]);
+}
+
+function setViewMode(mode) {
+  const cleanMode = mode === 'engineer' ? 'engineer' : 'learner';
+  document.documentElement.setAttribute('data-view-mode', cleanMode);
+  localStorage.setItem('kintric-view-mode', cleanMode);
+
+  const lBtn = document.getElementById('mode-learner-btn');
+  const eBtn = document.getElementById('mode-eng-btn');
+  if (lBtn) lBtn.classList.toggle('active', cleanMode === 'learner');
+  if (eBtn) eBtn.classList.toggle('active', cleanMode === 'engineer');
+
+  if (cleanMode === 'learner') {
+    switchTab('assistant');
+  }
 }
 
 function setupKeyboardShortcuts() {
@@ -313,7 +330,10 @@ function resetConversation() {
   feed.querySelectorAll('.turn').forEach((t) => t.remove());
   const hero = document.getElementById('welcome-hero');
   if (hero) hero.hidden = false;
-  document.getElementById('clear-chat-btn').hidden = true;
+  const clrEng = document.getElementById('clear-chat-btn-eng');
+  const clrLrn = document.getElementById('clear-chat-btn-learner');
+  if (clrEng) clrEng.hidden = true;
+  if (clrLrn) clrLrn.hidden = true;
   document.getElementById('export-chat-btn').hidden = true;
   document.getElementById('context-indicator').textContent = 'Closed-Book Mode · Strictly §1–§6';
   highlightSections([]);
@@ -418,7 +438,10 @@ async function submitQuestion(e) {
 
   const hero = document.getElementById('welcome-hero');
   if (hero) hero.hidden = true;
-  document.getElementById('clear-chat-btn').hidden = false;
+  const clrEng = document.getElementById('clear-chat-btn-eng');
+  const clrLrn = document.getElementById('clear-chat-btn-learner');
+  if (clrEng) clrEng.hidden = false;
+  if (clrLrn) clrLrn.hidden = false;
   document.getElementById('export-chat-btn').hidden = false;
 
   const feed = document.getElementById('chat-feed');
@@ -474,18 +497,22 @@ async function submitQuestion(e) {
     const engineShort = (data.mode || '').replace('llm:', '');
 
     card.innerHTML = `
-      <div class="assistant-head">
+      <div class="assistant-head eng-only-flex">
         <span class="decision-badge ${data.decision}">${badgeLabel}</span>
         <div>${citesHtml}</div>
       </div>
       <div class="assistant-body">${linkifyCitations(escapeHtml(data.answer))}</div>
       ${renderTraceDrawerHtml(data)}
       <div class="assistant-foot">
-        <span>${Math.round(data.latency_ms)} ms · ${costStr} · ${escapeHtml(engineShort)}</span>
+        <span class="eng-only">${Math.round(data.latency_ms)} ms · ${costStr} · ${escapeHtml(engineShort)}</span>
+        <span class="learner-only">Verified against Course Guide ${(data.citations || []).join(', ')}</span>
         <div class="foot-actions">
-          <button type="button" class="micro-btn trace-toggle" onclick="toggleTraceDrawer(this)">Inspect Trace ▾</button>
+          <button type="button" class="micro-btn trace-toggle eng-only" onclick="toggleTraceDrawer(this)">Inspect Trace ▾</button>
           <button type="button" class="micro-btn" onclick="copyText(this, ${JSON.stringify(data.answer).replace(/"/g, '&quot;')})">Copy</button>
-          <button type="button" class="micro-btn" onclick="flagAnswer(this, ${JSON.stringify(q).replace(/"/g, '&quot;')}, ${JSON.stringify(data.answer).replace(/"/g, '&quot;')})">Flag → Help (§6)</button>
+          <button type="button" class="micro-btn" onclick="flagAnswer(this, ${JSON.stringify(q).replace(/"/g, '&quot;')}, ${JSON.stringify(data.answer).replace(/"/g, '&quot;')})">
+            <span class="learner-only">Need help? (§6)</span>
+            <span class="eng-only">Flag → Help (§6)</span>
+          </button>
         </div>
       </div>
     `;
