@@ -91,4 +91,22 @@ def test_followup_pronoun_context_and_verification_trace():
     assert followup.verification_trace["guardrail"]["followup_context_used"] is True
 
 
+def test_chat_answers_adapt_to_active_learner_lms_state():
+    assistant = CourseAssistant(force_offline=True)
+    near_cutoff = assistant.ask(
+        "How much time do I have left and can I request an extension right now?",
+        learner_status=LearnerStatus(weeks_enrolled=10.5, quizzes_passed=3, final_project_passed=False, extension_granted=False),
+    )
+    expired = assistant.ask(
+        "How much time do I have left and can I request an extension right now?",
+        learner_status=LearnerStatus(weeks_enrolled=12.5, quizzes_passed=4, final_project_passed=False, extension_granted=False),
+    )
+    assert "1.5" in near_cutoff.answer
+    assert "BEFORE" in near_cutoff.answer or "before" in near_cutoff.answer
+    assert "§5" in near_cutoff.citations
+    assert "cannot be granted after access has ended" in expired.answer
+    assert "§5" in expired.citations
+
+
+
 
