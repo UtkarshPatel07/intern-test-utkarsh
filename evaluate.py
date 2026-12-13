@@ -117,7 +117,11 @@ def run_evaluation(force_offline: bool = False, save_report: bool = True) -> Dic
     }
 
     if save_report:
-        REPORT_PATH.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+        try:
+            REPORT_PATH.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+        except OSError:
+            # Serverless runtimes (e.g. Vercel) mount repo files read-only; return report in-memory cleanly
+            pass
 
     return report
 

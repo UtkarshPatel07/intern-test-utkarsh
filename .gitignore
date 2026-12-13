@@ -13,8 +13,9 @@ venv/
 .mypy_cache/
 .coverage
 
-# OS / Editor
+# OS / Editor / Cloud CLI
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+.vercel/
